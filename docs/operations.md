@@ -7,7 +7,7 @@ How the project runs day to day. For what it is and why, see the [README](../REA
 | What | Where |
 | --- | --- |
 | Code and history | <https://github.com/natalia-builds/search-pipeline-and-tracker> |
-| Open work | [GitHub Issues](https://github.com/natalia-builds/search-pipeline-and-tracker/issues). The project has no milestones, because no further stages are planned (see the README Roadmap). |
+| Open work | [GitHub Issues](https://github.com/natalia-builds/search-pipeline-and-tracker/issues). No further roadmap stages are planned (see the README Roadmap). Fixes and upkeep go in the [Maintenance milestone](https://github.com/natalia-builds/search-pipeline-and-tracker/milestone/1), and new features go to the [local app](https://github.com/natalia-builds/search-pipeline-tracker-app). |
 | Live site | <https://natalia-builds.github.io/search-pipeline-and-tracker/> |
 | Publishing workflow | [`.github/workflows/publish.yml`](../.github/workflows/publish.yml) |
 
