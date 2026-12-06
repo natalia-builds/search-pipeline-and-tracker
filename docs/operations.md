@@ -1,0 +1,79 @@
+# Operations
+
+How the project runs day to day. For what it is and why, see the [README](../README.md). For rules, see [`CLAUDE.md`](../CLAUDE.md).
+
+## Where things live
+
+| What | Where |
+| --- | --- |
+| Code and history | <https://github.com/natalia-builds/search-pipeline-and-tracker> |
+| Open work | [GitHub Issues](https://github.com/natalia-builds/search-pipeline-and-tracker/issues). The project has no milestones, because no further stages are planned (see the README Roadmap). |
+| Live site | <https://natalia-builds.github.io/search-pipeline-and-tracker/> |
+| Publishing workflow | [`.github/workflows/publish.yml`](../.github/workflows/publish.yml) |
+
+## Running it locally
+
+```bash
+npm ci            # install exactly the packages package-lock.json lists, as CI does
+npm run dev       # start a private preview at http://localhost:4321/search-pipeline-and-tracker/
+npm test          # run the automated tests
+npm run build     # build the finished site into dist/
+npm run preview   # serve the built site from dist/
+```
+
+`npm install` also works for everyday development, but it may change `package-lock.json`.
+
+## Publishing
+
+The `build` job of the "Test and publish" workflow installs the packages, runs the tests and builds the site on every pull request. When something is merged into `main`, the `publish` job then deploys the built site to GitHub Pages. Anything merged goes public.
+
+The "Protect main" ruleset (repository Settings, Rules) requires a pull request and requires the `build` check to pass. The check is required by its exact name, so renaming the `build` job leaves the old name required and blocks every merge until the ruleset is edited to match. The `publish` job is not required, because it only runs after a merge.
+
+After a merge, check that both jobs of the run for the merge commit succeeded:
+
+```bash
+gh run list --branch main --limit 1
+```
+
+## Scheduled jobs
+
+Not yet.
+
+## Outside accounts and secrets
+
+| Service | Used for | Where the key lives |
+| --- | --- | --- |
+| GitHub Pages | Hosting the live site | No key. The workflow publishes with GitHub's built-in permissions (`pages: write`, `id-token: write`). |
+
+## Recurring chores
+
+### A security finding from `npm audit`
+
+1. Open an Issue naming the package, the finding and the fixed version.
+2. On its own branch, update only that package.
+3. Confirm the result with `npm ls <package>` and `npm audit`.
+4. Run `npm test` and `npm run build`.
+5. If the package affects the PDF (`jspdf`), run `npm run preview` on `main` and download the resume PDF from the sample data, then do the same on the branch. List any difference in the pull request.
+
+### npm warns that a package has install scripts not yet covered by `allowScripts`
+
+npm 11 skips install scripts that `allowScripts` in `package.json` does not list.
+
+1. Run `npm install-scripts ls` to see which packages have unreviewed scripts.
+2. Read what each script does, in `node_modules/<package>/package.json` and in the file it runs.
+3. Record the decision with `npm install-scripts approve <package>` or `npm install-scripts deny <package>`. This edits `allowScripts` in `package.json`. To change an earlier decision, first delete the package's entry from `allowScripts`: `approve` refuses a package that is already denied.
+4. Commit the change in a pull request that names the package and the reason.
+
+Two packages are denied ([#15](https://github.com/natalia-builds/search-pipeline-and-tracker/issues/15)): `core-js` runs a `postinstall` that only prints a funding banner, and `fsevents` is the macOS file watcher, which ships a prebuilt binary.
+
+## Planning, building and reviewing
+
+Work is split between two Claude models: a more capable one (Opus) plans and reviews, and a faster one (Sonnet, at medium effort) builds. The plan lives in the GitHub Issue, so a build chat needs nothing else to start.
+
+Every chat opens in the project folder, so `CLAUDE.md` loads automatically, and handles one task. Before a chat ends, everything important is written down in the repository or on GitHub.
+
+1. **Plan (Opus):** open a chat, choose Opus, and type `/next`. It reads `CLAUDE.md`, the README Roadmap, open pull requests and the earliest open milestone, then recommends what comes next. Once told to start, it settles the open decisions, then rewrites the Issue so it can be built without further choices: numbered steps naming the files and commands, Done-when checkboxes, and what is out of scope. Work too big for one short session is split into several Issues. A planned Issue gets the `ready to build` label; one still waiting on a decision gets `needs a detailed plan`.
+2. **Build (Sonnet):** open a new chat, choose Sonnet and medium effort in the model picker, and type `/build <number>`. It reads the Issue and the project's docs, works on a new branch, runs the tests and the build, checks the change in a browser, and opens a pull request that says what was and wasn't tested. It stops and asks if the Issue is unclear. One Issue per chat.
+3. **Review (Opus):** bring the pull request back to a `/next` chat. The review checks the change against the Issue, runs the tests and the build, tries it in a browser (awkward inputs, a 375px width, dark mode, the keyboard), and checks that the README and docs are still accurate. Small fixes go on the pull request's branch. Only verified Done-when boxes are ticked, and merging stays with the maintainer.
+
+Issues that change the same files are built one at a time, each merged before the next starts, so they don't conflict.
