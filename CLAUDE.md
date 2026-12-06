@@ -11,6 +11,7 @@ A free, open-source job search tracker that runs entirely in the browser. It sta
 
 ## Where things live
 
+- [`docs/operations.md`](docs/operations.md): where things run, how publishing works, and the recurring maintenance chores.
 - `src/lib/`: logic with tests (Markdown, diff, checks, storage and backups, PDF, sample data).
 - `src/scripts/app.ts`: the interactive page (rendering and event handling).
 - `src/pages/index.astro`: the page shell. `src/styles/app.css`: styles and color tokens.
