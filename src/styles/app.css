@@ -92,6 +92,7 @@ header.top p { margin: 0; color: var(--muted); }
 .banner a { color: inherit; }
 #banners { display: grid; gap: 8px; }
 #banners:empty { display: none; }
+.notices { display: grid; gap: 16px; }
 .hint { font-size: 13px; color: var(--muted); margin: 0; }
 .check-lbl { display: flex; gap: 6px; align-items: center; font-size: 14px; }
 .check-lbl input { width: 18px; height: 18px; }
