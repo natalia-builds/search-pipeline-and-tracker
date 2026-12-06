@@ -61,13 +61,12 @@ npm 11 skips install scripts that `allowScripts` in `package.json` does not list
 
 1. Run `npm install-scripts ls` to see which packages have unreviewed scripts.
 2. Read what each script does, in `node_modules/<package>/package.json` and in the file it runs.
-3. Record the decision with `npm install-scripts approve <package>` or `npm install-scripts deny <package>`. This edits `allowScripts` in `package.json`.
+3. Record the decision with `npm install-scripts approve <package>` or `npm install-scripts deny <package>`. This edits `allowScripts` in `package.json`. To change an earlier decision, first delete the package's entry from `allowScripts`: `approve` refuses a package that is already denied.
 4. Commit the change in a pull request that names the package and the reason.
 
 Two packages are denied ([#15](https://github.com/natalia-builds/search-pipeline-and-tracker/issues/15)): `core-js` runs a `postinstall` that only prints a funding banner, and `fsevents` is the macOS file watcher, which ships a prebuilt binary.
 
 ## Planning, building and reviewing
-
 
 Work is split between two Claude models: a more capable one (Opus) plans and reviews, and a faster one (Sonnet, at medium effort) builds. The plan lives in the GitHub Issue, so a build chat needs nothing else to start.
 
