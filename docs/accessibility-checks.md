@@ -12,7 +12,7 @@ Start the local preview with axe included:
 npm run preview:a11y   # builds the site and serves it, with axe at /search-pipeline-and-tracker/axe.min.js
 ```
 
-The site is one page, at <http://localhost:4321/search-pipeline-and-tracker/>. Check it both with the sample data loaded (the "Try it with sample data" button) and without. Run this in the browser console, or with the browser's JavaScript tool, in light and then dark mode:
+The site is one page, at <http://localhost:4321/search-pipeline-and-tracker/>. Check it in each of the [states to scan](#states-to-scan) below. Run this in the browser console, or with the browser's JavaScript tool, in light and then dark mode:
 
 ```js
 await new Promise((resolve, reject) => {
@@ -30,9 +30,18 @@ const result = await axe.run(document, {
 
 The site is served under `/search-pipeline-and-tracker/`, so the script address needs that prefix: `/axe.min.js` alone returns 404. Only the local preview has axe; published previews and the live site don't. Fix every violation. Look at each "needs review" item by hand. Automated tools catch only some problems, so continue with the checks below.
 
+### States to scan
+
+Some parts of the page appear only in certain states, and axe checks only what is on the page when it runs. Scan each of these in light and dark mode:
+
+1. **No data:** a fresh page with nothing saved. If something is saved, run `localStorage.removeItem('spt.library')` in the console and reload.
+2. **Sample data:** choose "Try it with sample data". The "You haven't saved a backup yet" banner appears.
+3. **Status line with text:** run `document.querySelector('#status').textContent = 'Test message'` in the console, then run the scan straight away. The page clears the status line after 8 seconds.
+4. **Load-error banner:** run `localStorage.setItem('spt.library', '{not json')` in the console and reload. The red "couldn't be read" banner appears. Afterwards, run `localStorage.removeItem('spt.library')` and reload to clean up.
+
 ### Known "needs review" items
 
-- None yet. The scan on 6 December 2026 ([Issue #18](https://github.com/natalia-builds/search-pipeline-and-tracker/issues/18)), run with the sample data loaded in light and dark mode using axe-core 4.10.2, reported no "needs review" items.
+- None yet. The scan on 6 December 2026 ([Issue #20](https://github.com/natalia-builds/search-pipeline-and-tracker/issues/20)), run in all four states above in light and dark mode using axe-core 4.10.2, reported no violations and no "needs review" items.
 
 ## 2. Checks by hand
 
