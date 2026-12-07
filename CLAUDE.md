@@ -17,7 +17,7 @@ A free, open-source job search tracker that runs entirely in the browser. It sta
 - `src/pages/index.astro`: the page shell. `src/styles/app.css`: styles and color tokens.
 - `scripts/preview-a11y.mjs` (`npm run preview:a11y`): serves the built site with axe for the accessibility checks. It copies axe into `dist/` only while it runs; never add that copy to `npm run build`, so axe is never published.
 - `docs/`: the README screenshot and the resume formatting guide. Keep the README's "Status" and "Limitations" honest when things change, and state only facts that can be verified.
-- `.github/ISSUE_TEMPLATE/`: `task.md` and `decision.md`. Start every issue from one of them; the rules for issues and pull requests are in [Planning, building and reviewing](docs/operations.md#planning-building-and-reviewing).
+- `.github/ISSUE_TEMPLATE/`: `task.md` and `decision.md`. Start every issue from one of them. Before merging, tick only the Done-when boxes that were actually verified. A pull request says "Closes #N" only when every box is verified, otherwise "Part of #N". The full rules for issues and pull requests are in [Planning, building and reviewing](docs/operations.md#planning-building-and-reviewing).
 
 ## Accessibility
 
@@ -36,3 +36,7 @@ The live site is <https://natalia-builds.github.io/search-pipeline-and-tracker/>
 - Run `npm test` and `npm run build` before every commit.
 - Check changes in a browser: awkward inputs, a 375px phone width, and dark mode.
 - This repository is public. Never commit personal resume data or secrets.
+
+## Explaining the work
+
+The maintainer is learning to code. Explain each step and command in plain language before running it, including why teams work this way.
