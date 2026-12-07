@@ -16,8 +16,8 @@ A free, open-source job search tracker that runs entirely in the browser. It sta
 - `src/scripts/app.ts`: the interactive page (rendering and event handling).
 - `src/pages/index.astro`: the page shell. `src/styles/app.css`: styles and color tokens.
 - `scripts/preview-a11y.mjs` (`npm run preview:a11y`): serves the built site with axe for the accessibility checks. It copies axe into `dist/` only while it runs; never add that copy to `npm run build`, so axe is never published.
-- `docs/`: the README screenshot and the resume formatting guide. The README follows the maintainer's shared README structure (Status, who it's for, what it does, design decisions and tradeoffs, roadmap, limitations, how to use it, for developers). Keep "Status" and "Limitations" honest when things change, and state only facts that can be verified.
-- `.github/ISSUE_TEMPLATE/`: the two issue templates GitHub offers on "New issue": `task.md` (Why, What to do, Out of scope, Done when as real checkboxes, Before you start) and `decision.md` (a "decide X" issue that ends in a record under `docs/decisions/`). Start every issue from one of them. When an issue closes, tick the Done-when boxes that were actually verified, and leave the others unticked with a comment saying why. The templates assign new issues to the maintainer. Issues made with `gh issue create` need `--assignee @me`, because the command doesn't apply a template's assignee line. When a second person starts contributing, remove the assignee line from both templates so whoever takes an issue assigns themselves.
+- `docs/`: the README screenshot and the resume formatting guide. Keep the README's "Status" and "Limitations" honest when things change, and state only facts that can be verified.
+- `.github/ISSUE_TEMPLATE/`: `task.md` and `decision.md`. Start every issue from one of them; the rules for issues and pull requests are in [Planning, building and reviewing](docs/operations.md#planning-building-and-reviewing).
 
 ## Accessibility
 
@@ -32,7 +32,7 @@ The live site is <https://natalia-builds.github.io/search-pipeline-and-tracker/>
 ## Workflow
 
 - Never commit directly to `main`. Use a short-lived branch and a pull request with one purpose.
-- GitHub enforces that: a ruleset named "Protect main" (repository Settings, Rules) requires a pull request, blocks force pushes and deletion of `main`, applies to the maintainer too, and requires the `build` job of `.github/workflows/publish.yml` ("Test and publish") to pass. It requires no approving reviews, because the maintainer is the only reviewer. The `publish` job is not required, since it only runs after a merge. The check is required by its exact name, so renaming the `build` job leaves the old name required and blocks every merge until the ruleset is edited to match.
+- GitHub enforces that with the "Protect main" ruleset, which also requires the `build` check by its exact name. Renaming the `build` job in `.github/workflows/publish.yml` blocks every merge until the ruleset is edited to match: see [Publishing](docs/operations.md#publishing).
 - Run `npm test` and `npm run build` before every commit.
 - Check changes in a browser: awkward inputs, a 375px phone width, and dark mode.
 - This repository is public. Never commit personal resume data or secrets.

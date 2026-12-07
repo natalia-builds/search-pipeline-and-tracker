@@ -1,6 +1,6 @@
 # Operations
 
-How the project runs day to day. For what it is and why, see the [README](../README.md). For rules, see [`CLAUDE.md`](../CLAUDE.md).
+How the project runs day to day. For what it is and why, see the [README](../README.md). For rules, see [`CLAUDE.md`](../CLAUDE.md); the full rules for issues and pull requests are under [Planning, building and reviewing](#planning-building-and-reviewing).
 
 ## Where things live
 
@@ -27,7 +27,7 @@ npm run preview   # serve the built site from dist/
 
 The `build` job of the "Test and publish" workflow installs the packages, runs the tests and builds the site on every pull request. When something is merged into `main`, the `publish` job then deploys the built site to GitHub Pages. Anything merged goes public.
 
-The "Protect main" ruleset (repository Settings, Rules) requires a pull request and requires the `build` check to pass. The check is required by its exact name, so renaming the `build` job leaves the old name required and blocks every merge until the ruleset is edited to match. The `publish` job is not required, because it only runs after a merge.
+The "Protect main" ruleset (repository Settings, Rules) requires a pull request, blocks force pushes and deletion of `main`, applies to the maintainer too, and requires the `build` check to pass. It requires no approving reviews, because the maintainer is the only reviewer. The check is required by its exact name, so renaming the `build` job leaves the old name required and blocks every merge until the ruleset is edited to match. The `publish` job is not required, because it only runs after a merge.
 
 After a merge, check that both jobs of the run for the merge commit succeeded:
 
@@ -81,3 +81,5 @@ Every chat opens in the project folder, so `CLAUDE.md` loads automatically, and 
 3. **Review (Opus):** bring the pull request back to a `/next` chat. The review checks the change against the Issue, runs the tests and the build, tries it in a browser (awkward inputs, a 375px width, dark mode, the keyboard), and checks that the README and docs are still accurate. Small fixes go on the pull request's branch. Only verified Done-when boxes are ticked, and merging stays with the maintainer.
 
 Issues that change the same files are built one at a time, each merged before the next starts, so they don't conflict.
+
+**Issues and pull requests.** Every issue starts from a template in `.github/ISSUE_TEMPLATE/`, the two GitHub offers on "New issue": `task.md` for build work, or `decision.md` for a choice that ends in a record under `docs/decisions/`. Every Done-when item is a real checkbox. Before a pull request is merged, only the boxes that were actually verified are ticked, and a comment on the issue says what was not. "Tests and the build pass" is ticked only once CI is green on the pull request, and a box is never ticked just because the issue is closing. The pull request description says "Closes #N" when every box is verified, so the merge closes the issue, and "Part of #N" while any box is still unverified, so the issue stays open. Commit messages always say "Part of #N". GitHub treats a closing word next to an issue number as closing it even when negated, so none is used for an issue that should stay open. While the maintainer is the only contributor, the templates assign new issues to the maintainer, and issues made with `gh issue create` pass `--assignee @me`. When a second person starts contributing, the assignee line is removed from both templates and `--assignee @me` is no longer passed, so whoever takes an issue assigns themselves.
