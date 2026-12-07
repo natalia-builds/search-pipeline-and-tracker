@@ -45,9 +45,13 @@ Not yet.
 | --- | --- | --- |
 | GitHub Pages | Hosting the live site | No key. The workflow publishes with GitHub's built-in permissions (`pages: write`, `id-token: write`). |
 
+GitHub's Dependabot alerts are turned on for the repository (repository Settings). They compare `package-lock.json` with GitHub's list of known security problems, show matches on the repository's Security tab, and notify the maintainer as their GitHub notification settings say. Dependabot's automatic fix pull requests ("security updates") are off. They were turned on on 2026-12-06, with no open alerts at the time.
+
 ## Recurring chores
 
 ### A security finding from `npm audit`
+
+A finding usually arrives as a Dependabot alert (see [Outside accounts and secrets](#outside-accounts-and-secrets)). Dependabot lists each advisory separately, so its count can be higher than `npm audit`'s, which counts each package once. `npm audit --omit=dev` leaves out tools used only to build and test: a finding there may affect the live site, so handle it first. Don't use `npm audit fix --force` or move a package back a major version without a decision recorded in an Issue.
 
 1. Open an Issue naming the package, the finding and the fixed version.
 2. On its own branch, update only that package.
