@@ -8,7 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "preview:a11y": "astro build && cp node_modules/axe-core/axe.min.js dist/axe.min.js && astro preview",
+    "preview:a11y": "node scripts/preview-a11y.mjs",
     "test": "vitest run"
   },
   "dependencies": {
